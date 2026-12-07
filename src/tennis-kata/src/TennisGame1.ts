@@ -13,37 +13,32 @@ export class TennisGame1 implements TennisGame {
   }
 
   getScore(): string {
-    let score: string = '';
     if (this.m_score1 === this.m_score2) {
-      score = this.mScore(this.m_score1)
+      return this.equalScore(this.m_score1)
     } else if (this.m_score1 >= 4 || this.m_score2 >= 4) {
-      score = this.caseB();
-    } else {
-      score = this.caseC();
+      return  this.advantadge();
     }
-    return score;
+
+    return this.currentScore();
   }
   
-  private caseB (): string {
-    let score = '';
-    const minusResult: number = this.m_score1 - this.m_score2;
-    if (minusResult === 1) score = 'Advantage player1';
-    else if (minusResult === -1) score = 'Advantage player2';
-    else if (minusResult >= 2) score = 'Win for player1';
-    else score = 'Win for player2';
+  private advantadge (): string {
+    const minusResult = this.m_score1 - this.m_score2;
+    const leader = minusResult > 0 ? '1' : '2';
 
-    return score
+    if (Math.abs(minusResult) === 1) return `Advantage player${leader}`;
+    return `Win for player${leader}`;
   }
 
-  private caseC (): string {
-    return `${this.tempScore(this.m_score1)}-${this.tempScore(this.m_score2)}`
+  private currentScore (): string {
+    return `${this.scoreName(this.m_score1)}-${this.scoreName(this.m_score2)}`
   }
 
-  private mScore (score: number): string {
+  private equalScore (score: number): string {
     return ['Love-All', 'Fifteen-All' , 'Thirty-All'][score] || 'Deuce'
   }
 
-    private tempScore (score: number): string {
+  private scoreName (score: number): string {
     return ['Love', 'Fifteen' , 'Thirty', 'Forty'][score]
   }
 }
