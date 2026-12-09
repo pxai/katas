@@ -1,8 +1,17 @@
 import { TennisGame } from './TennisGame';
 
+const SCORE_NAMES = ['Love', 'Fifteen', 'Thirty', 'Forty'];
+const RESULT_NAMES = {
+  deuce: 'Deuce',
+  advantage1: 'Advantage player1',
+  advantage2: 'Advantage player2',
+  win1: 'Win for player1',
+  win2: 'Win for player2'
+};
+
 export class TennisGame5 implements TennisGame {
-  private player2Name : string;
-  private player1Name : string;
+  private player1Name: string;
+  private player2Name: string;
   private player1Score: number;
   private player2Score: number;
 
@@ -22,41 +31,31 @@ export class TennisGame5 implements TennisGame {
       p2--;
     }
 
-    const lookup = {
-      0: {0: "Love-All",
-        1: "Love-Fifteen",
-        2: "Love-Thirty",
-        3: "Love-Forty",
-        4: "Win for player2"},
-
-      1: {0: "Fifteen-Love",
-        1: "Fifteen-All",
-        2: "Fifteen-Thirty",
-        3: "Fifteen-Forty",
-        4: "Win for player2"},
-
-      2: {0: "Thirty-Love",
-        1: "Thirty-Fifteen",
-        2: "Thirty-All",
-        3: "Thirty-Forty",
-        4: "Win for player2"},
-
-      3: {0: "Forty-Love",
-        1: "Forty-Fifteen",
-        2: "Forty-Thirty",
-        3: "Deuce",
-        4: "Advantage player2"},
-
-      4: {0: "Win for player1",
-        1: "Win for player1",
-        2: "Win for player1",
-        3: "Advantage player1",
-        4: "Deuce"}
+    if (p1 === p2) {
+      return this.getTiedScore(p1);
     }
 
-    // @ts-ignore
-    return lookup[p1][p2]
+    if (p1 >= 4 || p2 >= 4) {
+      return this.getAdvantageOrWinScore(p1, p2);
+    }
 
+    return this.getRegularScore(p1, p2);
+
+  }
+
+  private getTiedScore(score: number): string {
+    return score >= 3 ? RESULT_NAMES.deuce : `${SCORE_NAMES[score]}-All`;
+  }
+
+  private getAdvantageOrWinScore(p1: number, p2: number): string {
+    const difference = p1 - p2;
+    if (difference === 1) return RESULT_NAMES.advantage1;
+    if (difference === -1) return RESULT_NAMES.advantage2;
+    return difference > 0 ? RESULT_NAMES.win1 : RESULT_NAMES.win2;
+  }
+
+  private getRegularScore(p1: number, p2: number): string {
+    return `${SCORE_NAMES[p1]}-${SCORE_NAMES[p2]}`;
   }
 
   wonPoint(playerName: string): void {
