@@ -14,92 +14,27 @@ export class TennisGame6 implements TennisGame {
   }
 
   getScore(): string {
-    let result: string;
-
-    if (this.player1Score == this.player2Score)
-    {
-      // tie score
-      let tieScore: string;
-      switch (this.player1Score)
-      {
-        case 0:
-          tieScore = "Love-All";
-          break;
-        case 1:
-          tieScore = "Fifteen-All";
-          break;
-        case 2:
-          tieScore = "Thirty-All";
-          break;
-        default:
-          tieScore = "Deuce";
-          break;
-      }
-
-      result = tieScore;
+    if (this.player1Score == this.player2Score) {
+      return {0: "Love-All", 1: "Fifteen-All", 2: "Thirty-All"}[this.player1Score] || "Deuce";
+    } else if (this.player1Score >= 4 || this.player2Score >= 4) {
+      return this.endGameScore();
     }
-    else if (this.player1Score >= 4 || this.player2Score >= 4)
-    {
-      // end-game score
-      let endGameScore: string;
+    
+    return this.regularScore();
+  }
 
-      if (this.player1Score - this.player2Score == 1) {
-        endGameScore = "Advantage " + this.player1Name;
-      } else if (this.player1Score - this.player2Score == -1) {
-        endGameScore = "Advantage " + this.player2Name;
-      } else if (this.player1Score - this.player2Score >= 2) {
-        endGameScore = "Win for " + this.player1Name;
-      } else {
-        endGameScore = "Win for " + this.player2Name;
-      }
+  endGameScore(): string {
+    const difference = this.player1Score - this.player2Score;
+    const leadingPlayer = difference > 0 ? this.player1Name : this.player2Name;
+    const result = Math.abs(difference) === 1 ? 'Advantage' : 'Win for';
 
-      result = endGameScore;
-    }
-    else
-    {
-      // regular score
-      let regularScore: string;
+    return `${result} ${leadingPlayer}`;
+  }
 
-      let score1: string;
+  regularScore(): string {
+    let score = (score: number) => ({ 0: "Love", 1: "Fifteen", 2: "Thirty" }[score] || "Forty");
 
-      switch (this.player1Score) {
-        case 0:
-          score1 = "Love";
-          break;
-        case 1:
-          score1 = "Fifteen";
-          break;
-        case 2:
-          score1 = "Thirty";
-          break;
-        default:
-          score1 = "Forty";
-          break;
-      }
-
-      let score2: string;
-      switch (this.player2Score) {
-        case 0:
-          score2 = "Love";
-          break;
-        case 1:
-          score2 = "Fifteen";
-          break;
-        case 2:
-          score2 = "Thirty";
-          break;
-        default:
-          score2 = "Forty";
-          break;
-      }
-
-      regularScore = score1 + "-" + score2;
-
-      result = regularScore;
-    }
-
-    return result;
-
+    return score(this.player1Score) + "-" + score(this.player2Score);;
   }
 
   wonPoint(playerName: string): void {
