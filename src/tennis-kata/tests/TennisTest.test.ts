@@ -26,6 +26,41 @@ function checkScore(game: TennisGame, player1Score: number, player2Score: number
 
 describe('TennisGame', () => {
 
+  const characterizationGames = (): Array<TennisGame> => [
+    new TennisGame1(),
+    new TennisGame2('player1', 'player2'),
+    new TennisGame3('player1', 'player2'),
+    new TennisGame4('player1', 'player2'),
+    new TennisGame5('player1', 'player2'),
+    new TennisGame6('player1', 'player2')
+  ];
+
+  describe('additional characterization cases', () => {
+    it('reports Love-All before any points are scored', () => {
+      characterizationGames().forEach(game => {
+        expect(game.getScore()).toEqual('Love-All');
+      });
+    });
+
+    it('reports Deuce after an eight-point tie', () => {
+      characterizationGames().forEach(game => {
+        checkScore(game, 8, 8, 'Deuce');
+      });
+    });
+
+    it('reports a win after a 7-5 lead', () => {
+      characterizationGames().forEach(game => {
+        checkScore(game, 7, 5, 'Win for player1');
+      });
+    });
+
+    it('reports late advantage with scores above 15', () => {
+      characterizationGames().forEach(game => {
+        checkScore(game, 20, 19, 'Advantage player1');
+      });
+    });
+  });
+
   describe('TennisGame1', () => {
     scores.forEach(([player1Score, player2Score, expectedScore]) => {
       it(`scores ${player1Score}:${player2Score} as ${expectedScore}`, () => {
