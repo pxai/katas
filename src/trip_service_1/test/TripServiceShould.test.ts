@@ -1,39 +1,47 @@
-import "jest";
 import UserNotLoggedInException from "../src/exception/UserNotLoggedInException";
 import Trip from "../src/trip/Trip";
-import TripDAO from "../src/trip/TripDAO";
 import TripService from "../src/trip/TripService";
 import User from "../src/user/User";
-import UserSession from "../src/user/UserSession";
 
 describe("TripServiceShould", () => {
-    afterEach(() => {
-        jest.restoreAllMocks();
+    const registeredUser = new User();
+    let loggedUser: User | null;
+    let tripService: TripService;
+
+    beforeEach(() => {
+        loggedUser = registeredUser;
+        tripService = new TripService(
+            { getLoggedUser: () => loggedUser },
+            { findTripsByUser: (user: User) => user.getTrips() },
+        );
     });
 
     it("throws when the user is not logged in", () => {
-        jest.spyOn(UserSession, "getLoggedUser").mockReturnValue(null);
-
-        expect(() => new TripService().getTripsByUser(new User()))
+        loggedUser = null;
+        expect(() => tripService.getTripsByUser(new User()))
             .toThrow(UserNotLoggedInException);
     });
 
     it("returns no trips when the users are not friends", () => {
-        jest.spyOn(UserSession, "getLoggedUser").mockReturnValue(new User());
+        const stranger = new User();
+        stranger.addTrip(new Trip());
 
-        expect(new TripService().getTripsByUser(new User())).toEqual([]);
+        expect(tripService.getTripsByUser(stranger)).toEqual([]);
     });
 
     it("returns trips when the users are friends", () => {
-        const loggedUser = new User();
         const friend = new User();
         const trip = new Trip();
-        friend.addFriend(loggedUser);
+        friend.addFriend(registeredUser);
         friend.addTrip(trip);
 
-        jest.spyOn(UserSession, "getLoggedUser").mockReturnValue(loggedUser);
-        jest.spyOn(TripDAO, "findTripsByUser").mockImplementation(user => user.getTrips());
+        expect(tripService.getTripsByUser(friend)).toEqual([trip]);
+    });
 
-        expect(new TripService().getTripsByUser(friend)).toEqual([trip]);
+    it("returns no trips when a friend has not travelled", () => {
+        const friend = new User();
+        friend.addFriend(registeredUser);
+
+        expect(tripService.getTripsByUser(friend)).toEqual([]);
     });
 });

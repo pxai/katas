@@ -1,30 +1,30 @@
 import UserNotLoggedInException from "../exception/UserNotLoggedInException";
+import Session from "../user/Session";
 import User from "../user/User";
-import UserSession from "../user/UserSession";
 import Trip from "./Trip";
-import TripDAO from "./TripDAO";
+import TripRepository from "./TripRepository";
 
 export default class TripService {
+    constructor(
+        private readonly session: Session,
+        private readonly tripRepository: TripRepository,
+    ) {}
+
     public getTripsByUser(user: User): Trip[] {
-        let tripList: Trip[] = [];
-        const loggedUser: User | null = UserSession.getLoggedUser();
-        let isFriend: boolean = false;
+        const loggedUser: User = this.loggedUser();
 
-        if (loggedUser != null) {
-            for (const friend of user.getFriends()) {
-                if (friend === loggedUser) {
-                    isFriend = true;
-                    break;
-                }
-            }
+        return user.isFriendWith(loggedUser)
+            ? this.tripRepository.findTripsByUser(user)
+            : [];
+    }
 
-            if (isFriend) {
-                tripList = TripDAO.findTripsByUser(user);
-            }
+    private loggedUser(): User {
+        const loggedUser: User | null = this.session.getLoggedUser();
 
-            return tripList;
-        } else {
+        if (loggedUser === null) {
             throw new UserNotLoggedInException();
         }
+
+        return loggedUser;
     }
 }
