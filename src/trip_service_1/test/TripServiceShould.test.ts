@@ -15,4 +15,10 @@ describe("TripServiceShould", () => {
         expect(() => new TripService().getTripsByUser(new User()))
             .toThrow(UserNotLoggedInException);
     });
+
+    it("returns no trips when the users are not friends", () => {
+        jest.spyOn(UserSession, "getLoggedUser").mockReturnValue(new User());
+
+        expect(new TripService().getTripsByUser(new User())).toEqual([]);
+    });
 });
