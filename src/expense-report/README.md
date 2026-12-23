@@ -11,4 +11,5 @@ Example kata using seams
 - Step06: inject a fakeable `ReportClock` so the report date can be faked.
 - Step07: add a report test for expense rules
 - Step08: replace the hard-coded meal thresholds with named constants
--
+- Step09: extract the meal-limit decision into a named helper
+- Step10: replace the expense-name switch with a typed lookup object.

@@ -22,12 +22,29 @@ const printHelloWorld = (output: ReportOutput = process.stdout): void => {
 
 type ExpenseType = "dinner" | "breakfast" | "car-rental"
 
+const expenseNames: Record<ExpenseType, string> = {
+  dinner: "Dinner",
+  breakfast: "Breakfast",
+  "car-rental": "Car Rental"
+}
+
 class Expense {
   type: ExpenseType
   amount: number
   constructor(type: ExpenseType, amount: number) {
     this.type = type
     this.amount = amount
+  }
+}
+
+const isMealExpenseOverLimit = (expense: Expense): boolean => {
+  switch (expense.type) {
+    case "dinner":
+      return expense.amount > DINNER_EXPENSE_LIMIT
+    case "breakfast":
+      return expense.amount > BREAKFAST_EXPENSE_LIMIT
+    case "car-rental":
+      return false
   }
 }
 
@@ -47,20 +64,9 @@ function printReport(
       mealExpenses += expense.amount
     }
 
-    let expenseName = ""
-    switch (expense.type) {
-      case "dinner":
-        expenseName = "Dinner"
-        break
-      case "breakfast":
-        expenseName = "Breakfast"
-        break
-      case "car-rental":
-        expenseName = "Car Rental"
-        break
-    }
+    const expenseName = expenseNames[expense.type]
 
-    let mealOverExpensesMarker = expense.type == "dinner" && expense.amount > DINNER_EXPENSE_LIMIT || expense.type == "breakfast" && expense.amount > BREAKFAST_EXPENSE_LIMIT ? "X" : " "
+    let mealOverExpensesMarker = isMealExpenseOverLimit(expense) ? "X" : " "
 
     output.write(expenseName + "\t" + expense.amount + "\t" + mealOverExpensesMarker + "\n")
 
