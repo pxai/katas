@@ -1,4 +1,6 @@
 const message = 'Hello, World!\n';
+const DINNER_EXPENSE_LIMIT = 5000
+const BREAKFAST_EXPENSE_LIMIT = 1000
 
 export interface ReportOutput {
   write(output: string): boolean;
@@ -58,7 +60,7 @@ function printReport(
         break
     }
 
-    let mealOverExpensesMarker = expense.type == "dinner" && expense.amount > 5000 || expense.type == "breakfast" && expense.amount > 1000 ? "X" : " "
+    let mealOverExpensesMarker = expense.type == "dinner" && expense.amount > DINNER_EXPENSE_LIMIT || expense.type == "breakfast" && expense.amount > BREAKFAST_EXPENSE_LIMIT ? "X" : " "
 
     output.write(expenseName + "\t" + expense.amount + "\t" + mealOverExpensesMarker + "\n")
 

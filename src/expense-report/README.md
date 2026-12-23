@@ -10,4 +10,5 @@ Example kata using seams
 - Step05: reuse the `ReportOutput` seam in `printHelloWorld` and test it with a fake.
 - Step06: inject a fakeable `ReportClock` so the report date can be faked.
 - Step07: add a report test for expense rules
+- Step08: replace the hard-coded meal thresholds with named constants
 -
