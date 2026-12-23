@@ -78,14 +78,20 @@ export default class Game {
 
     private askQuestion(): void {
         const category = this.currentCategory();
-        if (category == 'Pop')
-            console.log(this.popQuestions.shift());
-        if (category == 'Science')
-            console.log(this.scienceQuestions.shift());
-        if (category == 'Sports')
-            console.log(this.sportsQuestions.shift());
-        if (category == 'Rock')
-            console.log(this.rockQuestions.shift());
+        switch (category) {
+            case 'Pop':
+                console.log(this.popQuestions.shift());
+                break;
+            case 'Science':
+                console.log(this.scienceQuestions.shift());
+                break;
+            case 'Sports':
+                console.log(this.sportsQuestions.shift());
+                break;
+            case 'Rock':
+                console.log(this.rockQuestions.shift());
+                break;
+        }
     }
 
     private currentCategory(): string {

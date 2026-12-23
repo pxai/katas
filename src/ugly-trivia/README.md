@@ -6,3 +6,4 @@
 - Step04 - Extract moveCurrentPlayer function
 - Step05 - Extract logCurrentLocationAndAskQuestion function
 - Step06 - Run this.currentCategory() once
+- Step07 - Introduce switch/case in askQuestion
