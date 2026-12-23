@@ -95,25 +95,18 @@ export default class Game {
     }
 
     private currentCategory(): string {
-        if (this.places[this.currentPlayer] == 0)
-            return 'Pop';
-        if (this.places[this.currentPlayer] == 4)
-            return 'Pop';
-        if (this.places[this.currentPlayer] == 8)
-            return 'Pop';
-        if (this.places[this.currentPlayer] == 1)
-            return 'Science';
-        if (this.places[this.currentPlayer] == 5)
-            return 'Science';
-        if (this.places[this.currentPlayer] == 9)
-            return 'Science';
-        if (this.places[this.currentPlayer] == 2)
-            return 'Sports';
-        if (this.places[this.currentPlayer] == 6)
-            return 'Sports';
-        if (this.places[this.currentPlayer] == 10)
-            return 'Sports';
-        return 'Rock';
+        const categories: { [place: number]: string } = {
+            0: 'Pop',
+            4: 'Pop',
+            8: 'Pop',
+            1: 'Science',
+            5: 'Science',
+            9: 'Science',
+            2: 'Sports',
+            6: 'Sports',
+            10: 'Sports'
+        };
+        return categories[this.places[this.currentPlayer]] || 'Rock';
     }
 
     private didPlayerWin(): boolean {
