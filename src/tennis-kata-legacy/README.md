@@ -5,3 +5,4 @@
 - Step02: add golden master test
 - Step03: add characterization tests
 - Step04: add exploratory tests
+- Step05: refactor getScore while preserving the existing behavior
