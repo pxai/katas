@@ -1,4 +1,4 @@
-import { printHelloWorld, printReport, sumTwoValues, Expense, ExpenseType, ReportOutput } from './ExpenseReport'
+import { printHelloWorld, printReport, sumTwoValues, Expense, ExpenseType, ReportClock, ReportOutput } from './ExpenseReport'
 
 describe(`ExpenseReport`, () => {
     it(`writes the report through the supplied output`, () => {
@@ -9,11 +9,13 @@ describe(`ExpenseReport`, () => {
                 return true
             }
         }
+        const fakeClock: ReportClock = {
+            today: () => "2024-02-03"
+        }
         printReport([
           new Expense("dinner", 5001)
-        ], fakeOutput)
-        const expectedDate = new Date().toISOString().slice(0, 10)
-        const expectedOutput = `Expenses: ${expectedDate}\nDinner\t5001\tX\nMeal Expenses: 5001\nTotal Expenses: 5001\n`
+        ], fakeOutput, fakeClock)
+        const expectedOutput = `Expenses: 2024-02-03\nDinner\t5001\tX\nMeal Expenses: 5001\nTotal Expenses: 5001\n`
         expect(interceptedOutput).toEqual(expectedOutput)
     })
 })

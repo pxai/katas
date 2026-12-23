@@ -4,6 +4,14 @@ export interface ReportOutput {
   write(output: string): boolean;
 }
 
+export interface ReportClock {
+  today(): string;
+}
+
+const systemClock: ReportClock = {
+  today: () => new Date().toISOString().slice(0, 10)
+}
+
 const sumTwoValues = (a: number, b: number): number => a + b
 
 const printHelloWorld = (output: ReportOutput = process.stdout): void => {
@@ -21,11 +29,15 @@ class Expense {
   }
 }
 
-function printReport(expenses: Expense[], output: ReportOutput = process.stdout) {
+function printReport(
+  expenses: Expense[],
+  output: ReportOutput = process.stdout,
+  clock: ReportClock = systemClock
+) {
   let totalExpenses: number = 0
   let mealExpenses: number = 0
 
-  output.write("Expenses: " + new Date().toISOString().substr(0, 10) + "\n")
+  output.write("Expenses: " + clock.today() + "\n")
 
 
   for (const expense of expenses) {

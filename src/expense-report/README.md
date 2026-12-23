@@ -8,4 +8,5 @@ Example kata using beams
 - Step03: introduce a `ReportOutput` interface and inject it into `printReport`.
 - Step04: verify `printReport` using a fake `ReportOutput` implementation.
 - Step05: reuse the `ReportOutput` seam in `printHelloWorld` and test it with a fake.
+- Step06: inject a fakeable `ReportClock` so the report date can be faked.
 -
