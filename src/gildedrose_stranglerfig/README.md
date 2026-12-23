@@ -5,3 +5,4 @@ This is the GildedRose but with strangler fig
 - Step01: set up the code.
 - Step02: extract per-item updates behind characterization tests.
 - Step03: centralize ordinary-item quality decreases.
+- Step04: centralize quality increases.
