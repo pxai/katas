@@ -51,4 +51,22 @@ describe('Game exploratory behavior', () => {
             log.mockRestore();
         }
     });
+
+    it('accepts a negative roll and moves the player off the board', () => {
+        const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+        const game = new Game();
+
+        try {
+            game.add('Sam');
+            game.add('Pat');
+            game.roll(1);
+            game.wrongAnswer();
+            game.roll(-1);
+
+            expect(log).toHaveBeenCalledWith("Pat's new location is -1");
+            expect(log).toHaveBeenCalledWith('The category is Rock');
+        } finally {
+            log.mockRestore();
+        }
+    });
 });
