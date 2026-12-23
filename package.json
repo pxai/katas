@@ -11,6 +11,7 @@
     "test:changed": "yarn test --watch",
     "test:ensure-failure": "bash ./ensure-a-failing-test.sh",
     "test:mutation:gilded-rose": "stryker run stryker.gildedrose_mutation.conf.json",
+    "test:mutation:tennis-kata-legacy": "stryker run stryker.tennis-kata-legacy.conf.json",
     "mutation:demo:gilded-rose:weak": "stryker run stryker.gildedrose-weak-demo.conf.json",
     "test:update": "yarn test -u",
     "test:watch": "yarn test --watchAll",

@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "mutate": [
+    "src/tennis-kata-legacy/index.ts"
+  ],
+  "testRunner": "jest",
+  "jest": {
+    "configFile": "package.json",
+    "config": {
+      "testRegex": "src/tennis-kata-legacy/.*_test\\.ts$"
+    }
+  },
+  "checkers": [
+    "typescript"
+  ],
+  "tsconfigFile": "src/tennis-kata-legacy/tsconfig.json",
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "clear-text",
+    "progress",
+    "html"
+  ],
+  "thresholds": {
+    "high": 90,
+    "low": 80,
+    "break": 80
+  }
+}
