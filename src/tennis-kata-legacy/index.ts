@@ -12,29 +12,22 @@ export class TennisGame2 implements TennisGame {
 
   getScore(): string {
     if (this.P1point === this.P2point) {
-      return this.equalScore(this.P1point);
+      return this.P1point < 3
+        ? `${this.scoreName(this.P1point)}-All`
+        : 'Deuce';
     }
 
     const difference = this.P1point - this.P2point;
 
-    if (difference >= 2 && this.P1point >= 4) {
-      return 'Win for player1';
-    }
-    if (difference <= -2 && this.P2point >= 4) {
-      return 'Win for player2';
-    }
-    if (difference === 1 && this.P2point >= 3) {
-      return 'Advantage player1';
-    }
-    if (difference === -1 && this.P1point >= 3) {
-      return 'Advantage player2';
+    if (this.P1point >= 4 || this.P2point >= 4) {
+      if (difference >= 2) return 'Win for player1';
+      if (difference <= -2) return 'Win for player2';
+      return difference === 1
+        ? 'Advantage player1'
+        : 'Advantage player2';
     }
 
     return `${this.scoreName(this.P1point)}-${this.scoreName(this.P2point)}`;
-  }
-
-  private equalScore(score: number): string {
-    return ['Love-All', 'Fifteen-All', 'Thirty-All'][score] || 'Deuce';
   }
 
   private scoreName(score: number): string {
