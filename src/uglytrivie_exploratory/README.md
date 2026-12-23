@@ -1,5 +1,6 @@
 # Ugly Trivia with exploratory tests
-This is a repo to apply exploratory tests
+
+
 
 ## Steps
 
