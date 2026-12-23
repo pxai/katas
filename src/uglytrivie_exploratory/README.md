@@ -6,3 +6,4 @@ This is a repo to apply exploratory tests
 - Step01: Set up code.
 - Step02: capture that the first player's roll produces NaN.
 - Step03: capture that roll 0 is accepted, leaving the next player at position 0.
+- Step04: capture that an oversized roll of 25 wraps only once, reaching position 13.

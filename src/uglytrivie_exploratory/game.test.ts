@@ -33,4 +33,22 @@ describe('Game exploratory behavior', () => {
             log.mockRestore();
         }
     });
+
+    it('wraps an oversized roll only once', () => {
+        const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+        const game = new Game();
+
+        try {
+            game.add('Sam');
+            game.add('Pat');
+            game.roll(1);
+            game.wrongAnswer();
+            game.roll(25);
+
+            expect(log).toHaveBeenCalledWith("Pat's new location is 13");
+            expect(log).toHaveBeenCalledWith('The category is Rock');
+        } finally {
+            log.mockRestore();
+        }
+    });
 });
