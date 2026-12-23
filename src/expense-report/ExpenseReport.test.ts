@@ -1,15 +1,17 @@
-import { printHelloWorld, printReport, sumTwoValues, Expense, ExpenseType } from './ExpenseReport'
+import { printHelloWorld, printReport, sumTwoValues, Expense, ExpenseType, ReportOutput } from './ExpenseReport'
 
 describe(`ExpenseReport`, () => {
-    it(`should keep its original behavior`, () => {
+    it(`writes the report through the supplied output`, () => {
         let interceptedOutput = ""
-        jest.spyOn(process.stdout, "write").mockImplementation((output: string): boolean => {
-            interceptedOutput += output
-            return true;
-        })
+        const fakeOutput: ReportOutput = {
+            write: (output: string): boolean => {
+                interceptedOutput += output
+                return true
+            }
+        }
         printReport([
           new Expense("dinner", 5001)
-        ])
+        ], fakeOutput)
         const expectedDate = new Date().toISOString().slice(0, 10)
         const expectedOutput = `Expenses: ${expectedDate}\nDinner\t5001\tX\nMeal Expenses: 5001\nTotal Expenses: 5001\n`
         expect(interceptedOutput).toEqual(expectedOutput)
