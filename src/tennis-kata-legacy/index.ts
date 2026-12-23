@@ -7,15 +7,7 @@ export class TennisGame2 implements TennisGame {
   P1point: number = 0;
   P2point: number = 0;
 
-  P1res: string = '';
-  P2res: string = '';
-
-  private player1Name: string;
-  private player2Name: string;
-
-  constructor(player1Name: string, player2Name: string) {
-    this.player1Name = player1Name;
-    this.player2Name = player2Name;
+  constructor(_player1Name: string, _player2Name: string) {
   }
 
   getScore(): string {
