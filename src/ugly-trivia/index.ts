@@ -1,5 +1,9 @@
 type Category = 'Pop' | 'Science' | 'Sports' | 'Rock';
 
+export interface Output {
+    log(message: string): void;
+}
+
 export default class Game {
 
     private players: Array<string> = [];
@@ -27,7 +31,7 @@ export default class Game {
         10: 'Sports'
     };
 
-    constructor() {
+    constructor(private readonly output: Output = console) {
 
         for (let i = 0; i < 50; i++) {
             this.questions.Pop.push("Pop Question " + i);
@@ -47,8 +51,8 @@ export default class Game {
         this.purses[this.howManyPlayers()] = 0;
         this.inPenaltyBox[this.howManyPlayers()] = false;
 
-        console.log(name + " was added");
-        console.log("They are player number " + this.players.length);
+        this.output.log(name + " was added");
+        this.output.log("They are player number " + this.players.length);
 
         return true;
     }
@@ -58,15 +62,15 @@ export default class Game {
     }
 
     public roll(roll: number) {
-        console.log(this.players[this.currentPlayer] + " is the current player");
-        console.log("They have rolled a " + roll);
+        this.output.log(this.players[this.currentPlayer] + " is the current player");
+        this.output.log("They have rolled a " + roll);
 
         if (this.inPenaltyBox[this.currentPlayer]) {
             if (roll % 2 != 0) {
                 this.isGettingOutOfPenaltyBox = true;
-                console.log(this.players[this.currentPlayer] + " is getting out of the penalty box");
+                this.output.log(this.players[this.currentPlayer] + " is getting out of the penalty box");
             } else {
-                console.log(this.players[this.currentPlayer] + " is not getting out of the penalty box");
+                this.output.log(this.players[this.currentPlayer] + " is not getting out of the penalty box");
                 this.isGettingOutOfPenaltyBox = false;
                 return;
             }
@@ -85,9 +89,9 @@ export default class Game {
 
     private logCurrentLocationAndAskQuestion(): void {
         const category = this.currentCategory();
-        console.log(this.players[this.currentPlayer] + "'s new location is " + this.places[this.currentPlayer]);
-        console.log("The category is " + category);
-        console.log(this.questions[category].shift());
+        this.output.log(this.players[this.currentPlayer] + "'s new location is " + this.places[this.currentPlayer]);
+        this.output.log("The category is " + category);
+        this.output.log(this.questions[category].shift());
     }
 
     private currentCategory(): Category {
@@ -105,8 +109,8 @@ export default class Game {
     }
 
     public wrongAnswer(): boolean {
-        console.log('Question was incorrectly answered');
-        console.log(this.players[this.currentPlayer] + " was sent to the penalty box");
+        this.output.log('Question was incorrectly answered');
+        this.output.log(this.players[this.currentPlayer] + " was sent to the penalty box");
         this.inPenaltyBox[this.currentPlayer] = true;
 
         this.nextPlayer();
@@ -116,9 +120,9 @@ export default class Game {
     public wasCorrectlyAnswered(): boolean {
         if (this.inPenaltyBox[this.currentPlayer]) {
             if (this.isGettingOutOfPenaltyBox) {
-              console.log('Answer was correct!!!!');
+              this.output.log('Answer was correct!!!!');
               this.purses[this.currentPlayer] += 1;
-              console.log(this.players[this.currentPlayer] + " now has " +
+              this.output.log(this.players[this.currentPlayer] + " now has " +
               this.purses[this.currentPlayer] + " Gold Coins.");
 
               var winner = this.didPlayerWin();
@@ -133,10 +137,10 @@ export default class Game {
 
           } else {
 
-            console.log("Answer was corrent!!!!");
+            this.output.log("Answer was corrent!!!!");
 
             this.purses[this.currentPlayer] += 1;
-            console.log(this.players[this.currentPlayer] + " now has " +
+            this.output.log(this.players[this.currentPlayer] + " now has " +
                 this.purses[this.currentPlayer] + " Gold Coins.");
 
             var winner = this.didPlayerWin();

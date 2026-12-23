@@ -13,3 +13,4 @@
 - Step11 - Compute category once and pass it to askQuestion()
 - Step12 - Remove askQuestion()
 - Step13 - Simplify roll logic
+- Step14 - Interface for output
