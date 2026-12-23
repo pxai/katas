@@ -22,14 +22,16 @@ describe(`given I have this test suite`, () => {
     it(`should always output Hello, World!`, () => {
         //given
         let actualOutputData = ""
-        jest.spyOn(process.stdout, "write").mockImplementation((data: string): boolean => {
-            actualOutputData += data
-            return true
-        })
+        const fakeOutput: ReportOutput = {
+            write: (data: string): boolean => {
+                actualOutputData += data
+                return true
+            }
+        }
         const expectedOutputData = "Hello, World!\n"
 
         // when
-        printHelloWorld()
+        printHelloWorld(fakeOutput)
 
         // then
         expect(actualOutputData).toEqual(expectedOutputData)

@@ -1,16 +1,16 @@
 const message = 'Hello, World!\n';
 
-const sumTwoValues = (a: number, b: number): number => a + b
-
-const printHelloWorld = (): void => {
-  process.stdout.write(message);
-}
-
-type ExpenseType = "dinner" | "breakfast" | "car-rental"
-
 export interface ReportOutput {
   write(output: string): boolean;
 }
+
+const sumTwoValues = (a: number, b: number): number => a + b
+
+const printHelloWorld = (output: ReportOutput = process.stdout): void => {
+  output.write(message);
+}
+
+type ExpenseType = "dinner" | "breakfast" | "car-rental"
 
 class Expense {
   type: ExpenseType
