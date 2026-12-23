@@ -1,4 +1,7 @@
-import { TennisGame } from './TennisGame';
+export interface TennisGame {
+  wonPoint(playerName: string): void;
+  getScore(): string;
+}
 
 export class TennisGame2 implements TennisGame {
   P1point: number = 0;
