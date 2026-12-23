@@ -9,3 +9,4 @@ This is a repo to apply exploratory tests
 - Step04: capture that an oversized roll of 25 wraps only once, reaching position 13.
 - Step05: capture that a negative roll of -1 moves the player to position -1.
 - Step06: capture that a fractional roll of 1.5 places the player between spaces.
+- Step07: capture that the first player's correct answer awards NaN coins instead of 1.

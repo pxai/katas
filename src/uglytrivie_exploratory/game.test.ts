@@ -87,4 +87,19 @@ describe('Game exploratory behavior', () => {
             log.mockRestore();
         }
     });
+
+    it('records NaN coins when the first player answers correctly', () => {
+        const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+        const game = new Game();
+
+        try {
+            game.add('Sam');
+            game.roll(1);
+            game.wasCorrectlyAnswered();
+
+            expect(log).toHaveBeenCalledWith('Sam now has NaN Gold Coins.');
+        } finally {
+            log.mockRestore();
+        }
+    });
 });
