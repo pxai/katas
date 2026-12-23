@@ -11,3 +11,4 @@
 - Step09 - Extract categories object
 - Step10 - Remove switch/case in askQuestion
 - Step11 - Compute category once and pass it to askQuestion()
+- Step12 - Remove askQuestion()
