@@ -8,6 +8,10 @@ const printHelloWorld = (): void => {
 
 type ExpenseType = "dinner" | "breakfast" | "car-rental"
 
+export interface ReportOutput {
+  write(output: string): boolean;
+}
+
 class Expense {
   type: ExpenseType
   amount: number
@@ -17,11 +21,11 @@ class Expense {
   }
 }
 
-function printReport(expenses: Expense[]) {
+function printReport(expenses: Expense[], output: ReportOutput = process.stdout) {
   let totalExpenses: number = 0
   let mealExpenses: number = 0
 
-  process.stdout.write("Expenses: " + new Date().toISOString().substr(0, 10) + "\n")
+  output.write("Expenses: " + new Date().toISOString().substr(0, 10) + "\n")
 
 
   for (const expense of expenses) {
@@ -44,13 +48,13 @@ function printReport(expenses: Expense[]) {
 
     let mealOverExpensesMarker = expense.type == "dinner" && expense.amount > 5000 || expense.type == "breakfast" && expense.amount > 1000 ? "X" : " "
 
-    process.stdout.write(expenseName + "\t" + expense.amount + "\t" + mealOverExpensesMarker + "\n")
+    output.write(expenseName + "\t" + expense.amount + "\t" + mealOverExpensesMarker + "\n")
 
     totalExpenses += expense.amount
   }
 
-  process.stdout.write("Meal Expenses: " + mealExpenses + "\n")
-  process.stdout.write("Total Expenses: " + totalExpenses + "\n")
+  output.write("Meal Expenses: " + mealExpenses + "\n")
+  output.write("Total Expenses: " + totalExpenses + "\n")
 }
 
 export {sumTwoValues, printHelloWorld, printReport, Expense, ExpenseType}
