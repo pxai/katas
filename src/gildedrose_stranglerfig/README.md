@@ -6,3 +6,4 @@ This is the GildedRose but with strangler fig
 - Step02: extract per-item updates behind characterization tests.
 - Step03: centralize ordinary-item quality decreases.
 - Step04: centralize quality increases.
+- Step05: isolate expired-item quality adjustments.
