@@ -45,17 +45,14 @@ export default class Game {
     public roll(roll: number) {
         console.log(this.players[this.currentPlayer] + " is the current player");
         console.log("They have rolled a " + roll);
-    
+
         if (this.inPenaltyBox[this.currentPlayer]) {
           if (roll % 2 != 0) {
             this.isGettingOutOfPenaltyBox = true;
-    
+
             console.log(this.players[this.currentPlayer] + " is getting out of the penalty box");
-            this.places[this.currentPlayer] = this.places[this.currentPlayer] + roll;
-            if (this.places[this.currentPlayer] > 11) {
-              this.places[this.currentPlayer] = this.places[this.currentPlayer] - 12;
-            }
-    
+            this.moveCurrentPlayer(roll);
+
             console.log(this.players[this.currentPlayer] + "'s new location is " + this.places[this.currentPlayer]);
             console.log("The category is " + this.currentCategory());
             this.askQuestion();
@@ -64,15 +61,18 @@ export default class Game {
             this.isGettingOutOfPenaltyBox = false;
           }
         } else {
-    
-          this.places[this.currentPlayer] = this.places[this.currentPlayer] + roll;
-          if (this.places[this.currentPlayer] > 11) {
-            this.places[this.currentPlayer] = this.places[this.currentPlayer] - 12;
-          }
-    
+            this.moveCurrentPlayer(roll);
+
           console.log(this.players[this.currentPlayer] + "'s new location is " + this.places[this.currentPlayer]);
           console.log("The category is " + this.currentCategory());
           this.askQuestion();
+        }
+    }
+
+    private moveCurrentPlayer(roll: number): void {
+        this.places[this.currentPlayer] = this.places[this.currentPlayer] + roll;
+        if (this.places[this.currentPlayer] > 11) {
+            this.places[this.currentPlayer] = this.places[this.currentPlayer] - 12;
         }
     }
 
@@ -123,7 +123,7 @@ export default class Game {
         console.log('Question was incorrectly answered');
         console.log(this.players[this.currentPlayer] + " was sent to the penalty box");
         this.inPenaltyBox[this.currentPlayer] = true;
-    
+
         this.nextPlayer();
         return true;
     }
@@ -135,29 +135,29 @@ export default class Game {
               this.purses[this.currentPlayer] += 1;
               console.log(this.players[this.currentPlayer] + " now has " +
               this.purses[this.currentPlayer] + " Gold Coins.");
-      
+
               var winner = this.didPlayerWin();
               this.nextPlayer();
-      
+
               return winner;
             } else {
               this.nextPlayer();
               return true;
             }
-      
-      
+
+
           } else {
-      
+
             console.log("Answer was corrent!!!!");
-      
+
             this.purses[this.currentPlayer] += 1;
             console.log(this.players[this.currentPlayer] + " now has " +
                 this.purses[this.currentPlayer] + " Gold Coins.");
-      
+
             var winner = this.didPlayerWin();
-      
+
             this.nextPlayer();
-      
+
             return winner;
           }
     }
