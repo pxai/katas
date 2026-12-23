@@ -11,6 +11,17 @@ export default class Game {
     private scienceQuestions: Array<string> = [];
     private sportsQuestions: Array<string> = [];
     private rockQuestions: Array<string> = [];
+    private readonly categories: { [place: number]: string } = {
+        0: 'Pop',
+        4: 'Pop',
+        8: 'Pop',
+        1: 'Science',
+        5: 'Science',
+        9: 'Science',
+        2: 'Sports',
+        6: 'Sports',
+        10: 'Sports'
+    };
 
     constructor() {
 
@@ -95,18 +106,7 @@ export default class Game {
     }
 
     private currentCategory(): string {
-        const categories: { [place: number]: string } = {
-            0: 'Pop',
-            4: 'Pop',
-            8: 'Pop',
-            1: 'Science',
-            5: 'Science',
-            9: 'Science',
-            2: 'Sports',
-            6: 'Sports',
-            10: 'Sports'
-        };
-        return categories[this.places[this.currentPlayer]] || 'Rock';
+        return this.categories[this.places[this.currentPlayer]] || 'Rock';
     }
 
     private didPlayerWin(): boolean {
@@ -114,7 +114,6 @@ export default class Game {
     }
 
     private nextPlayer(): void {
-        this.currentPlayer += 1;
         if (this.currentPlayer == this.players.length)
             this.currentPlayer = 0;
     }
