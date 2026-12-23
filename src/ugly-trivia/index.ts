@@ -113,14 +113,18 @@ export default class Game {
         return !(this.purses[this.currentPlayer] == 6)
     }
 
+    private nextPlayer(): void {
+        this.currentPlayer += 1;
+        if (this.currentPlayer == this.players.length)
+            this.currentPlayer = 0;
+    }
+
     public wrongAnswer(): boolean {
         console.log('Question was incorrectly answered');
         console.log(this.players[this.currentPlayer] + " was sent to the penalty box");
         this.inPenaltyBox[this.currentPlayer] = true;
     
-        this.currentPlayer += 1;
-        if (this.currentPlayer == this.players.length)
-            this.currentPlayer = 0;
+        this.nextPlayer();
         return true;
     }
 
@@ -133,15 +137,11 @@ export default class Game {
               this.purses[this.currentPlayer] + " Gold Coins.");
       
               var winner = this.didPlayerWin();
-              this.currentPlayer += 1;
-              if (this.currentPlayer == this.players.length)
-                this.currentPlayer = 0;
+              this.nextPlayer();
       
               return winner;
             } else {
-              this.currentPlayer += 1;
-              if (this.currentPlayer == this.players.length)
-                this.currentPlayer = 0;
+              this.nextPlayer();
               return true;
             }
       
@@ -156,9 +156,7 @@ export default class Game {
       
             var winner = this.didPlayerWin();
       
-            this.currentPlayer += 1;
-            if (this.currentPlayer == this.players.length)
-                this.currentPlayer = 0;
+            this.nextPlayer();
       
             return winner;
           }
