@@ -38,6 +38,7 @@ describe('Gilded Rose characterization', () => {
     });
 
     it('never increases Aged Brie above fifty quality', () => {
+        expect(update('Aged Brie', 5, 49).quality).toBe(50);
         expect(update('Aged Brie', 5, 50).quality).toBe(50);
         expect(update('Aged Brie', 0, 49).quality).toBe(50);
     });

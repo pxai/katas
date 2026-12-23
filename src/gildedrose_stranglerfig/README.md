@@ -8,3 +8,4 @@ This is the GildedRose but with strangler fig
 - Step04: centralize quality increases.
 - Step05: isolate expired-item quality adjustments.
 - Step06: isolate backstage-pass quality bonuses.
+- Step07: separate Aged Brie updates from backstage-pass rules.
