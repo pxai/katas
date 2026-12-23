@@ -1,6 +1,6 @@
 # Expense report kata
 
-Example kata using beams
+Example kata using seams
 
 ## steps
 - Step01: set up code.
@@ -9,4 +9,5 @@ Example kata using beams
 - Step04: verify `printReport` using a fake `ReportOutput` implementation.
 - Step05: reuse the `ReportOutput` seam in `printHelloWorld` and test it with a fake.
 - Step06: inject a fakeable `ReportClock` so the report date can be faked.
+- Step07: add a report test for expense rules
 -
