@@ -86,13 +86,14 @@ export default class Game {
     }
 
     private logCurrentLocationAndAskQuestion(): void {
+        const category = this.currentCategory();
         console.log(this.players[this.currentPlayer] + "'s new location is " + this.places[this.currentPlayer]);
-        console.log("The category is " + this.currentCategory());
-        this.askQuestion();
+        console.log("The category is " + category);
+        this.askQuestion(category);
     }
 
-    private askQuestion(): void {
-        console.log(this.questions[this.currentCategory()].shift());
+    private askQuestion(category: Category): void {
+        console.log(this.questions[category].shift());
     }
 
     private currentCategory(): Category {

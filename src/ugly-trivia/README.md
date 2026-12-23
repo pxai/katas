@@ -10,3 +10,4 @@
 - Step08 - Refactor currentCategory to object
 - Step09 - Extract categories object
 - Step10 - Remove switch/case in askQuestion
+- Step11 - Compute category once and pass it to askQuestion()
