@@ -4,3 +4,4 @@
 - Step02 - Generate the test
 - Step03 - Extract nextPlayer function
 - Step04 - Extract moveCurrentPlayer function
+- Step05 - Extract logCurrentLocationAndAskQuestion function
