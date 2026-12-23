@@ -12,3 +12,4 @@
 - Step10 - Remove switch/case in askQuestion
 - Step11 - Compute category once and pass it to askQuestion()
 - Step12 - Remove askQuestion()
+- Step13 - Simplify roll logic

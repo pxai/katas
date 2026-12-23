@@ -62,20 +62,18 @@ export default class Game {
         console.log("They have rolled a " + roll);
 
         if (this.inPenaltyBox[this.currentPlayer]) {
-          if (roll % 2 != 0) {
-            this.isGettingOutOfPenaltyBox = true;
-
-            console.log(this.players[this.currentPlayer] + " is getting out of the penalty box");
-            this.moveCurrentPlayer(roll);
-            this.logCurrentLocationAndAskQuestion();
-          } else {
-            console.log(this.players[this.currentPlayer] + " is not getting out of the penalty box");
-            this.isGettingOutOfPenaltyBox = false;
-          }
-        } else {
-            this.moveCurrentPlayer(roll);
-            this.logCurrentLocationAndAskQuestion();
+            if (roll % 2 != 0) {
+                this.isGettingOutOfPenaltyBox = true;
+                console.log(this.players[this.currentPlayer] + " is getting out of the penalty box");
+            } else {
+                console.log(this.players[this.currentPlayer] + " is not getting out of the penalty box");
+                this.isGettingOutOfPenaltyBox = false;
+                return;
+            }
         }
+
+        this.moveCurrentPlayer(roll);
+        this.logCurrentLocationAndAskQuestion();
     }
 
     private moveCurrentPlayer(roll: number): void {
