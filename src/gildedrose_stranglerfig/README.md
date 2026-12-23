@@ -1,0 +1,5 @@
+# GildedRose Strangler Fig
+This is the GildedRose but with strangler fig
+
+## Steps
+- Step01: set up the code.
