@@ -3,3 +3,4 @@ This is the GildedRose but with strangler fig
 
 ## Steps
 - Step01: set up the code.
+- Step02: extract per-item updates behind characterization tests.
