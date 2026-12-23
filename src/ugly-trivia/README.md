@@ -9,3 +9,4 @@
 - Step07 - Introduce switch/case in askQuestion
 - Step08 - Refactor currentCategory to object
 - Step09 - Extract categories object
+- Step10 - Remove switch/case in askQuestion

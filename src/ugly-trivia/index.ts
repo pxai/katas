@@ -1,3 +1,5 @@
+type Category = 'Pop' | 'Science' | 'Sports' | 'Rock';
+
 export default class Game {
 
     private players: Array<string> = [];
@@ -7,11 +9,13 @@ export default class Game {
     private currentPlayer: number = 0;
     private isGettingOutOfPenaltyBox: boolean = false;
 
-    private popQuestions: Array<string> = [];
-    private scienceQuestions: Array<string> = [];
-    private sportsQuestions: Array<string> = [];
-    private rockQuestions: Array<string> = [];
-    private readonly categories: { [place: number]: string } = {
+    private readonly questions: Record<Category, Array<string>> = {
+        Pop: [],
+        Science: [],
+        Sports: [],
+        Rock: []
+    };
+    private readonly categories: { [place: number]: Category } = {
         0: 'Pop',
         4: 'Pop',
         8: 'Pop',
@@ -26,10 +30,10 @@ export default class Game {
     constructor() {
 
         for (let i = 0; i < 50; i++) {
-            this.popQuestions.push("Pop Question " + i);
-            this.scienceQuestions.push("Science Question " + i);
-            this.sportsQuestions.push("Sports Question " + i);
-            this.rockQuestions.push(this.createRockQuestion(i));
+            this.questions.Pop.push("Pop Question " + i);
+            this.questions.Science.push("Science Question " + i);
+            this.questions.Sports.push("Sports Question " + i);
+            this.questions.Rock.push(this.createRockQuestion(i));
           }
     }
 
@@ -88,24 +92,10 @@ export default class Game {
     }
 
     private askQuestion(): void {
-        const category = this.currentCategory();
-        switch (category) {
-            case 'Pop':
-                console.log(this.popQuestions.shift());
-                break;
-            case 'Science':
-                console.log(this.scienceQuestions.shift());
-                break;
-            case 'Sports':
-                console.log(this.sportsQuestions.shift());
-                break;
-            case 'Rock':
-                console.log(this.rockQuestions.shift());
-                break;
-        }
+        console.log(this.questions[this.currentCategory()].shift());
     }
 
-    private currentCategory(): string {
+    private currentCategory(): Category {
         return this.categories[this.places[this.currentPlayer]] || 'Rock';
     }
 
@@ -114,6 +104,7 @@ export default class Game {
     }
 
     private nextPlayer(): void {
+        this.currentPlayer += 1;
         if (this.currentPlayer == this.players.length)
             this.currentPlayer = 0;
     }
