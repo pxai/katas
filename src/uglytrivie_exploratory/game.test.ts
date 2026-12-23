@@ -69,4 +69,22 @@ describe('Game exploratory behavior', () => {
             log.mockRestore();
         }
     });
+
+    it('accepts a fractional roll and places the player between spaces', () => {
+        const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+        const game = new Game();
+
+        try {
+            game.add('Sam');
+            game.add('Pat');
+            game.roll(1);
+            game.wrongAnswer();
+            game.roll(1.5);
+
+            expect(log).toHaveBeenCalledWith("Pat's new location is 1.5");
+            expect(log).toHaveBeenCalledWith('The category is Rock');
+        } finally {
+            log.mockRestore();
+        }
+    });
 });
