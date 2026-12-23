@@ -77,13 +77,14 @@ export default class Game {
     }
 
     private askQuestion(): void {
-        if (this.currentCategory() == 'Pop')
+        const category = this.currentCategory();
+        if (category == 'Pop')
             console.log(this.popQuestions.shift());
-        if (this.currentCategory() == 'Science')
+        if (category == 'Science')
             console.log(this.scienceQuestions.shift());
-        if (this.currentCategory() == 'Sports')
+        if (category == 'Sports')
             console.log(this.sportsQuestions.shift());
-        if (this.currentCategory() == 'Rock')
+        if (category == 'Rock')
             console.log(this.rockQuestions.shift());
     }
 

@@ -5,3 +5,4 @@
 - Step03 - Extract nextPlayer function
 - Step04 - Extract moveCurrentPlayer function
 - Step05 - Extract logCurrentLocationAndAskQuestion function
+- Step06 - Run this.currentCategory() once
