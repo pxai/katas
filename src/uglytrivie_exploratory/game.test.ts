@@ -67,4 +67,16 @@ describe('Game exploratory behavior', () => {
 
         expect(log).toHaveBeenCalledWith('Sam now has NaN Gold Coins.');
     });
+
+    it('logs undefined after exhausting the fifty-question Rock queue', () => {
+        game.add('Sam');
+
+        for (let i = 0; i < 51; i++) {
+            game.roll(1);
+            game.wasCorrectlyAnswered();
+        }
+
+        expect(log).toHaveBeenCalledWith('Rock Question 49');
+        expect(log.mock.calls.filter((call) => call[0] === undefined)).toHaveLength(1);
+    });
 });
