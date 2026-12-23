@@ -20,6 +20,14 @@ describe('Game exploratory behavior', () => {
         game.wrongAnswer();
     };
 
+    it('allows a roll when no players have been added', () => {
+        game.roll(1);
+
+        expect(log).toHaveBeenCalledWith('undefined is the current player');
+        expect(log).toHaveBeenCalledWith("undefined's new location is NaN");
+        expect(log).toHaveBeenCalledWith('The category is Rock');
+    });
+
     it('produces NaN for the first player because their position is unset', () => {
         game.add('Sam');
         game.roll(1);

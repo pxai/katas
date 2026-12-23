@@ -12,3 +12,4 @@ This is a repo to apply exploratory tests
 - Step07: capture that the first player's correct answer awards NaN coins instead of 1.
 - Step08: share test setup and restore the console spy after each case.
 - Step09: capture that the 51st Rock question is undefined after the queue is exhausted.
+- Step10: capture that rolling without players continues with undefined player data.
