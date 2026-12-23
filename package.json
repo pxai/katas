@@ -10,6 +10,8 @@
     "test:cover": "yarn test --coverage",
     "test:changed": "yarn test --watch",
     "test:ensure-failure": "bash ./ensure-a-failing-test.sh",
+    "test:mutation:gilded-rose": "stryker run stryker.gildedrose_mutation.conf.json",
+    "mutation:demo:gilded-rose:weak": "stryker run stryker.gildedrose-weak-demo.conf.json",
     "test:update": "yarn test -u",
     "test:watch": "yarn test --watchAll",
     "lint": "yarn lint:ts",
@@ -20,6 +22,9 @@
   },
   "dependencies": {},
   "devDependencies": {
+    "@stryker-mutator/core": "7.3.0",
+    "@stryker-mutator/jest-runner": "7.3.0",
+    "@stryker-mutator/typescript-checker": "7.3.0",
     "@types/jest": "24.0.23",
     "@types/node": "12.12.8",
     "babel-core": "6.26.3",

@@ -44,3 +44,7 @@ node_modules
 employee-token.json
 candidate-token.json
 company-owner-token.json
+
+# Stryker output
+reports/mutation/
+.stryker-tmp/
