@@ -10,3 +10,4 @@ This is the GildedRose but with strangler fig
 - Step06: isolate backstage-pass quality bonuses.
 - Step07: separate Aged Brie updates from backstage-pass rules.
 - Step08: simplify expired-item rule dispatch.
+- Step09: handle Sulfuras as an unchanged item.

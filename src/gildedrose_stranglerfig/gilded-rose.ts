@@ -26,6 +26,10 @@ export class GildedRose {
   }
 
   private updateItem(item: Item) {
+    if (item.name == 'Sulfuras, Hand of Ragnaros') {
+      return;
+    }
+
     if (item.name == 'Aged Brie') {
       this.increaseQuality(item);
     } else if (item.name == 'Backstage passes to a TAFKAL80ETC concert') {
@@ -33,9 +37,7 @@ export class GildedRose {
     } else {
       this.decreaseQuality(item);
     }
-    if (item.name != 'Sulfuras, Hand of Ragnaros') {
-      item.sellIn = item.sellIn - 1;
-    }
+    item.sellIn = item.sellIn - 1;
     this.updateExpiredItem(item);
   }
 
@@ -68,7 +70,7 @@ export class GildedRose {
   }
 
   private decreaseQuality(item: Item) {
-    if (item.quality > 0 && item.name != 'Sulfuras, Hand of Ragnaros') {
+    if (item.quality > 0) {
       item.quality = item.quality - 1
     }
   }
