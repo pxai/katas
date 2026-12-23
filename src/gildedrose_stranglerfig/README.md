@@ -7,3 +7,4 @@ This is the GildedRose but with strangler fig
 - Step03: centralize ordinary-item quality decreases.
 - Step04: centralize quality increases.
 - Step05: isolate expired-item quality adjustments.
+- Step06: isolate backstage-pass quality bonuses.

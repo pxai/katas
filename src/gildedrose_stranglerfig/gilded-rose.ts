@@ -31,12 +31,7 @@ export class GildedRose {
     } else {
       this.increaseQuality(item);
       if (item.name == 'Backstage passes to a TAFKAL80ETC concert') {
-        if (item.sellIn < 11) {
-          this.increaseQuality(item);
-        }
-        if (item.sellIn < 6) {
-          this.increaseQuality(item);
-        }
+        this.increaseBackstagePassQuality(item);
       }
     }
     if (item.name != 'Sulfuras, Hand of Ragnaros') {
@@ -56,6 +51,15 @@ export class GildedRose {
       } else {
         this.increaseQuality(item);
       }
+    }
+  }
+
+  private increaseBackstagePassQuality(item: Item) {
+    if (item.sellIn < 11) {
+      this.increaseQuality(item);
+    }
+    if (item.sellIn < 6) {
+      this.increaseQuality(item);
     }
   }
 
