@@ -15,4 +15,22 @@ describe('Game exploratory behavior', () => {
             log.mockRestore();
         }
     });
+
+    it('accepts a zero roll and leaves the next player at position zero', () => {
+        const log = jest.spyOn(console, 'log').mockImplementation(() => {});
+        const game = new Game();
+
+        try {
+            game.add('Sam');
+            game.add('Pat');
+            game.roll(1);
+            game.wrongAnswer();
+            game.roll(0);
+
+            expect(log).toHaveBeenCalledWith("Pat's new location is 0");
+            expect(log).toHaveBeenCalledWith('The category is Pop');
+        } finally {
+            log.mockRestore();
+        }
+    });
 });
